@@ -17,7 +17,7 @@ config = context.config
 
 # Set the sqlalchemy.url from environment variable if not set
 if not config.get_main_option('sqlalchemy.url'):
-    db_url = os.environ.get('DATABASE_URL', 'postgresql://mcp_user:mcp_secure_password@postgres:5432/plan_management_db')
+    db_url = os.environ.get('DATABASE_URL', 'sqlite:///data/mcp.db')
     config.set_main_option('sqlalchemy.url', db_url)
 
 

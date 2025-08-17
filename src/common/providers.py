@@ -2,10 +2,20 @@
 
 import os
 from typing import Optional, Type, Dict, Any
-from .interfaces import (
-    AnalyticsProvider, PaymentProvider, MetricsProvider, PredictionProvider,
-    NullAnalyticsProvider, NullPaymentProvider, NullMetricsProvider, NullPredictionProvider
-)
+try:
+    from .interfaces import (
+        AnalyticsProvider, PaymentProvider, MetricsProvider, PredictionProvider,
+        NullAnalyticsProvider, NullPaymentProvider, NullMetricsProvider, NullPredictionProvider
+    )
+except ImportError:
+    # Handle case when run as script for validation
+    import sys
+    import os
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from interfaces import (
+        AnalyticsProvider, PaymentProvider, MetricsProvider, PredictionProvider,
+        NullAnalyticsProvider, NullPaymentProvider, NullMetricsProvider, NullPredictionProvider
+    )
 
 
 class ProviderRegistry:
