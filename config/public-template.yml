@@ -1,0 +1,78 @@
+# MCP Codex Public Configuration Template
+# Copy this file and customize for your environment
+
+# Core Framework Settings
+framework:
+  name: "MCP Codex"
+  version: "1.0.0"
+  log_level: "INFO"
+  debug: false
+
+# Database Configuration
+database:
+  url: "${DATABASE_URL:-sqlite:///data/mcp.db}"
+  pool_size: 10
+  max_overflow: 20
+  echo_queries: false
+
+# Service Configuration
+services:
+  model_router:
+    enabled: true
+    port: 8001
+    timeout: 30
+  
+  plan_management:
+    enabled: true
+    port: 8002
+    timeout: 30
+  
+  git_worktree:
+    enabled: true
+    port: 8003
+    timeout: 60
+  
+  workflow_orchestrator:
+    enabled: true
+    port: 8004
+    timeout: 30
+  
+  verification_feedback:
+    enabled: true
+    port: 8005
+    timeout: 30
+
+# Feature Flags
+features:
+  analytics: "${ENABLE_ANALYTICS:-false}"
+  payments: "${ENABLE_PAYMENTS:-false}"
+  predictions: "${ENABLE_PREDICTIONS:-false}"
+  metrics: "${ENABLE_METRICS:-true}"
+  tracing: "${ENABLE_TRACING:-false}"
+
+# Caching Configuration
+cache:
+  type: "redis"
+  url: "${REDIS_URL:-redis://localhost:6379/0}"
+  default_ttl: 3600
+
+# Security Configuration
+security:
+  secret_key: "${SECRET_KEY}"
+  algorithm: "HS256"
+  access_token_expire_minutes: 30
+  cors_origins: 
+    - "http://localhost:3000"
+    - "http://localhost:8080"
+
+# Monitoring Configuration  
+monitoring:
+  metrics_enabled: "${ENABLE_METRICS:-true}"
+  health_check_interval: 60
+  prometheus_port: 9090
+
+# Development Settings
+development:
+  hot_reload: false
+  auto_migrate: true
+  sample_data: false
